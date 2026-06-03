@@ -1205,7 +1205,6 @@ function restoreRelatedPage() {
     }
 }
 
-
 /* ------------------------------------------------------------
    TRACK CONTEXT MENU
 ------------------------------------------------------------ */
@@ -1590,7 +1589,6 @@ function applySubtitleSettingsToTracks() {
         Object.assign(subtitleTracks[1], subtitleSettings.subtitle2);
 }
 
-
 /* ------------------------------------------------------------
    LOAD SUBTITLES WHEN TRACK IS CLICKED
    (NO OVERLAY SHOULD OPEN HERE)
@@ -1643,7 +1641,6 @@ async function loadSubtitlesForCurrentVideo(track) {
     }
 }
 
-
 /* ------------------------------------------------------------
    FONT MAP
 ------------------------------------------------------------ */
@@ -1662,7 +1659,6 @@ const FONT_MAP = {
   "Trebuchet": "Trebuchet MS",
   "Roboto": "Roboto"
 };
-
 
 /* ------------------------------------------------------------
    VTT PARSER
