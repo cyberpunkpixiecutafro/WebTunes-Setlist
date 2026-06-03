@@ -779,6 +779,7 @@ function formatTime(sec) {
     const s = Math.floor(sec % 60).toString().padStart(2, "0");
     return `${m}:${s}`;
 }
+
 async function buildRelatedPlaylistFromBand(band, fromHistory = false) {
     const genres = band.genre || [];
     if (!genres.length) return;
@@ -901,7 +902,6 @@ async function buildRelatedPlaylistFromBand(band, fromHistory = false) {
 }
 
 
-
 /* ------------------------------------------------------------
    SHUFFLE
 ------------------------------------------------------------ */
@@ -996,7 +996,6 @@ window.addEventListener("popstate", (event) => {
     // fallback
     showBands(true);
 });
-
 
 
 shuffleBtn.addEventListener("click", () => {
@@ -1525,12 +1524,17 @@ document.addEventListener("click", (e) => {
     }
 });
 
+document.addEventListener("click", (e) => {
+    if (!trackContextMenu.contains(e.target)) {
+        trackContextMenu.style.display = "none";
+    }
+});
+
 /* ------------------------------------------------------------
    GLOBAL SUBTITLE STATE
 ------------------------------------------------------------ */
 let subtitleSRTList = [];         // SRT files found
 let subtitleBasePath = "";        // folder path for SRT/VTT
-
 
 /* ------------------------------------------------------------
    LOAD SUBTITLE SETTINGS
