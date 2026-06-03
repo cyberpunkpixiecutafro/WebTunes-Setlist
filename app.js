@@ -1909,7 +1909,7 @@ function showSubtitleOverlay() {
        CASE C — No subtitles at all
     ------------------------------------------------------------ */
     const title = document.createElement("h3");
-    title.textContent = "Subtitle Available";
+    title.textContent = "Subtitle";
     wrapper.appendChild(title);
 
     const msg = document.createElement("div");
