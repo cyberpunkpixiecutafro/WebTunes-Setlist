@@ -1316,20 +1316,25 @@ function previousTrack() {
 
 
 /* ------------------------------------------------------------
-   LYRICS POPUP
+   LYRICS
 ------------------------------------------------------------ */
 function showLyricsPopup(track) {
     const base = track.file.replace(/\.[^/.]+$/, "");
     const lyricsPath = track.path + base + ".txt";
 
     lyricsOverlay.innerHTML = `
-        <div style="position:relative; text-align:left; max-height:60vh; overflow:auto;">
+        <div style="position:relative; text-align:left;">
             <div style="position:absolute; top:0; right:0; cursor:pointer; padding:4px 8px;" id="lyricsCloseBtn">✕</div>
             <h3 style="margin-top:0; margin-bottom:10px; font-size:16px;">Lyrics – ${base}</h3>
+        </div>
+
+        <div style="max-height:60vh; overflow:auto;">
             <pre id="lyricsContent" style="white-space:pre-wrap; font-family:'Segoe UI', Arial, sans-serif; font-size:13px; line-height:1.4;"></pre>
         </div>
     `;
+
     lyricsOverlay.style.display = "block";
+    lyricsOverlay.style.paddingTop = "20px"; // ⭐ moves popup up safely
 
     document.getElementById("lyricsCloseBtn").addEventListener("click", () => {
         lyricsOverlay.style.display = "none";
@@ -1344,6 +1349,7 @@ function showLyricsPopup(track) {
             document.getElementById("lyricsContent").textContent = "Lyrics not found.";
         });
 }
+
 
 /* ------------------------------------------------------------
    RELATED FROM CURRENT TRACK

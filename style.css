@@ -274,7 +274,7 @@ body {
 .overlay {
     display: none;
     position: fixed;
-    top: 50%;
+    top: 45%;
     left: 50%;
     transform: translate(-50%, -50%);
 
@@ -421,6 +421,11 @@ body {
     color: #cceeff;
     text-shadow: 0 0 6px #003355;
 }
+
+#lyricsOverlay {
+    padding-top: 40px; /* adjust this number until perfect */
+}
+
 
 /* ---------------------------------------------------
    FOOTER PLAYER
